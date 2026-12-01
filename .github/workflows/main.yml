@@ -54,7 +54,7 @@ jobs:
           secret_key: ${{ secrets.S3_SECRET_KEY }}
           bucket: ${{ secrets.S3_BUCKET }}
           source: build/tmp/deploy/images/${{ matrix.machine }}
-          destination: meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/
+          destination: meta-moonforge/builds/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/
           exclude: '*'
           include: '*.wic.*'
 
@@ -84,7 +84,7 @@ jobs:
           workdir: tests
           run: ${{ matrix.variant }}
           dut_pool: ${{ matrix.machine }}
-          dut_image: ${{ vars.S3_PUBLIC_URL }}/meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/${{ matrix.machine }}/moonforge-image-base-${{ matrix.machine }}-${{ github.run_id }}.wic.bz2
+          dut_image: ${{ vars.S3_PUBLIC_URL }}/meta-moonforge/builds/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/${{ matrix.machine }}/moonforge-image-base-${{ matrix.machine }}-${{ github.run_id }}.wic.bz2
           dut_control_url: ${{ vars.DUT_CONTROL_URL }}
           dut_control_client_key: ${{ secrets.DUT_CONTROL_CLIENT_KEY }}
       - uses: moonforgelinux/upload-moonforge-action@d81e5795bf561735e2331b3d7705884f170dfff9 #v0.2.1
@@ -95,7 +95,7 @@ jobs:
           secret_key: ${{ secrets.S3_SECRET_KEY }}
           bucket: ${{ secrets.S3_BUCKET }}
           source: tests/test-results
-          destination: meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/${{ matrix.machine }}/
+          destination: meta-moonforge/builds/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/${{ matrix.machine }}/
 
   publish:
     if: >
@@ -111,4 +111,4 @@ jobs:
         with:
           message-id: ${{ github.run_id }}
           message: |
-            Artifacts and test results for [${{ github.run_id }}](${{ vars.S3_PUBLIC_URL }}/meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/) (tests: ${{ needs.test.result }})
+            Artifacts and test results for [${{ github.run_id }}](${{ vars.S3_PUBLIC_URL }}/meta-moonforge/builds/${{ env.REF_NAME }}/${{ github.run_id }}/) (tests: ${{ needs.test.result }})
