@@ -4,5 +4,5 @@ header:
 repos:
   meta-webkit:
     url: https://github.com/Igalia/meta-webkit.git
-    commit: 7a89fb5e1ed0b71ac44b7750b1db5dd6b9307821
-    branch: scarthgap-latest
+    commit: af43eabf9c7b81a93d79466eb07344c1038d8b63
+    branch: wrynose-latest
