@@ -98,7 +98,10 @@ jobs:
           destination: meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/${{ matrix.variant }}/${{ matrix.machine }}/
 
   publish:
-    if: github.event_name == 'pull_request_target'
+    if: >
+      !cancelled() &&
+      github.event_name == 'pull_request_target' &&
+      (needs.test.result == 'success' || needs.test.result == 'failure')
     runs-on: [self-hosted, builder]
     needs: test
     permissions:
@@ -107,5 +110,5 @@ jobs:
       - uses: mshick/add-pr-comment@ffd016c7e151d97d69d21a843022fd4cd5b96fe5 #v3.9.0
         with:
           message-id: ${{ github.run_id }}
-          message-success: |
-            Successfully built and tested [${{ github.run_id }}](${{ vars.S3_PUBLIC_URL }}/meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/) :rocket:
+          message: |
+            Artifacts and test results for [${{ github.run_id }}](${{ vars.S3_PUBLIC_URL }}/meta-moonforge/${{ env.REF_NAME }}/${{ github.run_id }}/) (tests: ${{ needs.test.result }})
