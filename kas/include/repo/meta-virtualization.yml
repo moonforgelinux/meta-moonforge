@@ -4,5 +4,5 @@ header:
 repos:
   meta-virtualization:
     url: https://git.yoctoproject.org/meta-virtualization
-    commit: f980aefbc8b3eeafb8d144e7fdac3c3b701a4fea
+    commit: d14f92df630ea4d7e77b1fc0504c837db9c72611
     branch: scarthgap
