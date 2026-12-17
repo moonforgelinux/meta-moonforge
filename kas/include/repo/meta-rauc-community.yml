@@ -4,5 +4,5 @@ header:
 repos:
   meta-rauc-community:
     url: https://github.com/rauc/meta-rauc-community
-    commit: 222c61275054974cdbd09bd5faa2b7a37ddbd840
+    commit: 319b38400524d4d310e87f188c33a2192a68cfcc
     branch: scarthgap
