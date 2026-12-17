@@ -4,8 +4,8 @@ header:
 repos:
   openembedded-core:
     url: https://git.openembedded.org/openembedded-core
-    commit: 2814f0962f56c8d1afa4de76d2895ba9b5cb767d
-    tag: yocto-5.0.19
+    commit: f8a0c99b3a8130d2ce60ecdec01f0b6c4b79b305
+    tag: yocto-5.0.22
     patches:
       fix-volatile-binds:
         repo: meta-moonforge
