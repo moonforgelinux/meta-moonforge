@@ -4,5 +4,5 @@ header:
 repos:
   bitbake:
     url: https://git.openembedded.org/bitbake
-    commit: 0880963fea4d91a034e4a6e007d23f98658ab986
-    tag: yocto-5.0.19
+    commit: 6b443060ee96a62efb94723c97f22b51c9b20507
+    tag: yocto-5.0.22
