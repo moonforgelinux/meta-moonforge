@@ -4,5 +4,5 @@ header:
 repos:
   meta-openembedded:
     url: https://git.openembedded.org/meta-openembedded
-    commit: bec755063a8b5da65df626f5749496aadaa4f4bb
+    commit: 4cfdccb464215941c86909ed2539908d6e264adb
     branch: scarthgap
